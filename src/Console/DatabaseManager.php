@@ -85,6 +85,45 @@ class DatabaseManager implements DatabaseManagerInterface
         $this->pdo()->exec(sprintf('DROP DATABASE IF EXISTS `%s`', $name));
     }
 
+    /**
+     * Elimina todas as tabelas da base de dados, preservando a própria BD.
+     * Desativa temporariamente as foreign keys para evitar ordem de drop.
+     */
+    public function dropAllTables(string $name): void
+    {
+        $pdo = $this->pdo();
+        $this->assertValidName($name);
+
+        $stmt = $pdo->prepare(
+            'SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = :schema AND TABLE_TYPE = :type'
+        );
+        $stmt->execute([':schema' => $name, ':type' => 'BASE TABLE']);
+
+        $tables = $stmt->fetchAll(PDO::FETCH_COLUMN);
+
+        if ($tables === []) {
+            return;
+        }
+
+        $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+
+        try {
+            foreach ($tables as $table) {
+                if (! is_string($table) || $table === '') {
+                    continue;
+                }
+
+                if (! preg_match('/^[A-Za-z0-9_]+$/', $table)) {
+                    throw new RuntimeException("Nome de tabela inválido: {$table}");
+                }
+
+                $pdo->exec(sprintf('DROP TABLE IF EXISTS `%s`', $table));
+            }
+        } finally {
+            $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
+        }
+    }
+
     public function pdo(): PDO
     {
         if ($this->pdo === null) {

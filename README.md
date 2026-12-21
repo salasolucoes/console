@@ -25,6 +25,7 @@ php console list
 | Comando | Descrição |
 |---|---|
 | `serve` | Sobe dev server PHP + Vite (`npm run dev`) |
+| `storage:link` | Cria `public/storage` → `storage/app/public` (`--force` para substituir) |
 | `make:controller` | Cria Controller |
 | `make:model` | Cria Model Eloquent |
 | `make:service` | Cria Service |
@@ -32,15 +33,19 @@ php console list
 | `make:repository` | Cria Repository |
 | `make:view` | Cria View Blade |
 | `make:migration` | Cria migration Phinx |
-| `make:seed` | Cria seeder Phinx |
+| `db:seed:create` | Cria seeder Phinx (`make:seed`) |
 | `migrate` | Executa migrações pendentes (cria DB se necessário) |
-| `rollback` | Reverte última migração |
-| `status` | Estado das migrações |
-| `breakpoint` | Breakpoint Phinx |
+| `migrate:status` | Estado das migrações (`status`) |
+| `migrate:rollback` | Reverte última migração (`rollback`) |
+| `migrate:breakpoint` | Breakpoint Phinx (`breakpoint`) |
+| `migrate:test` | Valida a configuração e a ligação do Phinx |
+| `migrate:fresh` | Elimina todas as tabelas e volta a executar as migrações (`-f`/`--force` para não confirmar) |
+| `migrate:refresh` | Como `fresh`, mas executa também os seeders |
+| `migrate:reset` | Reverte todas as migrações (`rollback -t 0 --force`) |
 | `db:create` | Cria banco via PDO |
 | `db:drop` | Remove banco via PDO |
 | `db:export` | Exporta banco para SQL (sem mysqldump) |
-| `seed:run` | Executa seeders |
+| `db:seed` | Executa seeders (`seed:run`) |
 | `tinker` / `shell` | Shell interativa (REPL) para explorar a aplicação e a base de dados |
 | `stub:publish` | Copia os stubs do pacote para `stubs/` do projeto (permite customizar) |
 | `config:publish` | Copia `config/console.php` do pacote para `config/` do projeto |
