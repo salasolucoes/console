@@ -19,5 +19,7 @@ interface DatabaseManagerInterface
 
     public function drop(string $name): void;
 
+    public function dropAllTables(string $name): void;
+
     public function pdo(): \PDO;
 }

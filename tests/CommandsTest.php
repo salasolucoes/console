@@ -25,12 +25,16 @@ it('registers all core commands', function () {
         'db:drop',
         'db:export',
         'seed:run',
-        'migrate',
-        'rollback',
-        'status',
-        'breakpoint',
-        'make:migration',
         'make:seed',
+        'migrate',
+        'migrate:rollback',
+        'migrate:status',
+        'migrate:breakpoint',
+        'migrate:test',
+        'migrate:fresh',
+        'migrate:refresh',
+        'migrate:reset',
+        'make:migration',
         'make:controller',
         'make:model',
         'make:service',
@@ -43,6 +47,19 @@ it('registers all core commands', function () {
     ] as $name) {
         expect($commands)->toHaveKey($name);
     }
+});
+
+it('keeps the legacy migrate command aliases', function () {
+    expect($this->app->find('status')->getName())->toBe('migrate:status')
+        ->and($this->app->find('rollback')->getName())->toBe('migrate:rollback')
+        ->and($this->app->find('breakpoint')->getName())->toBe('migrate:breakpoint');
+});
+
+it('exposes phinx options on migrate commands', function () {
+    expect($this->app->find('migrate:status')->getDefinition()->hasOption('format'))->toBeTrue()
+        ->and($this->app->find('migrate:rollback')->getDefinition()->hasOption('force'))->toBeTrue()
+        ->and($this->app->find('migrate:breakpoint')->getDefinition()->hasOption('set'))->toBeTrue()
+        ->and($this->app->find('migrate:test')->getDefinition()->hasOption('environment'))->toBeTrue();
 });
 
 it('registers tinker with the shell alias', function () {

@@ -20,8 +20,12 @@ use Sala\Console\Console\Commands\MakeService;
 use Sala\Console\Console\Commands\MakeView;
 use Sala\Console\Console\Commands\Migrate;
 use Sala\Console\Console\Commands\MigrateBreakpoint;
+use Sala\Console\Console\Commands\MigrateFresh;
+use Sala\Console\Console\Commands\MigrateRefresh;
+use Sala\Console\Console\Commands\MigrateReset;
 use Sala\Console\Console\Commands\MigrateRollback;
 use Sala\Console\Console\Commands\MigrateStatus;
+use Sala\Console\Console\Commands\MigrateTest;
 use Sala\Console\Console\Commands\Serve;
 use Sala\Console\Console\Commands\StubPublish;
 use Sala\Console\Console\Commands\Tinker;
@@ -104,6 +108,7 @@ class ConsoleApplication extends Application
         $this->addCommand(new MigrateRollback($this->phinxRunner));
         $this->addCommand(new MigrateStatus($this->phinxRunner));
         $this->addCommand(new MigrateBreakpoint($this->phinxRunner));
+        $this->addCommand(new MigrateTest($this->phinxRunner));
         $this->addCommand(new MakeMigration($this->phinxRunner));
         $this->addCommand(new MakeSeed($this->phinxRunner));
 
@@ -117,5 +122,8 @@ class ConsoleApplication extends Application
 
         // Comandos com dependências múltiplas
         $this->addCommand(new Migrate($this->dbManager, $this->phinxRunner));
+        $this->addCommand(new MigrateFresh($this->dbManager, $this->phinxRunner));
+        $this->addCommand(new MigrateRefresh($this->dbManager, $this->phinxRunner));
+        $this->addCommand(new MigrateReset($this->phinxRunner));
     }
 }
