@@ -25,6 +25,7 @@ php console list
 | Comando | Descrição |
 |---|---|
 | `serve` | Sobe dev server PHP + Vite (`npm run dev`) |
+| `storage:link` | Cria `public/storage` → `storage/app/public` (`--force` para substituir) |
 | `make:controller` | Cria Controller |
 | `make:model` | Cria Model Eloquent |
 | `make:service` | Cria Service |

@@ -27,6 +27,7 @@ use Sala\Console\Console\Commands\MigrateRollback;
 use Sala\Console\Console\Commands\MigrateStatus;
 use Sala\Console\Console\Commands\MigrateTest;
 use Sala\Console\Console\Commands\Serve;
+use Sala\Console\Console\Commands\StorageLink;
 use Sala\Console\Console\Commands\StubPublish;
 use Sala\Console\Console\Commands\Tinker;
 use Sala\Console\Console\DatabaseExporter;
@@ -55,6 +56,7 @@ class ConsoleApplication extends Application
     {
         // Comandos sem dependências
         $this->addCommand(new Serve);
+        $this->addCommand(new StorageLink);
         $this->addCommand(new StubPublish);
         $this->addCommand(new ConfigPublish);
 

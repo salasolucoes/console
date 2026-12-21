@@ -21,6 +21,7 @@ it('registers all core commands', function () {
 
     foreach ([
         'serve',
+        'storage:link',
         'db:create',
         'db:drop',
         'db:export',
