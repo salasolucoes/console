@@ -32,7 +32,7 @@ php console list
 | `make:repository` | Cria Repository |
 | `make:view` | Cria View Blade |
 | `make:migration` | Cria migration Phinx |
-| `make:seed` | Cria seeder Phinx |
+| `db:seed:create` | Cria seeder Phinx (`make:seed`) |
 | `migrate` | Executa migrações pendentes (cria DB se necessário) |
 | `migrate:status` | Estado das migrações (`status`) |
 | `migrate:rollback` | Reverte última migração (`rollback`) |
@@ -44,7 +44,7 @@ php console list
 | `db:create` | Cria banco via PDO |
 | `db:drop` | Remove banco via PDO |
 | `db:export` | Exporta banco para SQL (sem mysqldump) |
-| `seed:run` | Executa seeders |
+| `db:seed` | Executa seeders (`seed:run`) |
 | `tinker` / `shell` | Shell interativa (REPL) para explorar a aplicação e a base de dados |
 | `stub:publish` | Copia os stubs do pacote para `stubs/` do projeto (permite customizar) |
 | `config:publish` | Copia `config/console.php` do pacote para `config/` do projeto |

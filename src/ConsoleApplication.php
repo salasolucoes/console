@@ -10,12 +10,12 @@ use Sala\Console\Console\Commands\DbCreate;
 use Sala\Console\Console\Commands\DbDrop;
 use Sala\Console\Console\Commands\DbExport;
 use Sala\Console\Console\Commands\DbSeed;
+use Sala\Console\Console\Commands\DbSeedCreate;
 use Sala\Console\Console\Commands\MakeController;
 use Sala\Console\Console\Commands\MakeMiddleware;
 use Sala\Console\Console\Commands\MakeMigration;
 use Sala\Console\Console\Commands\MakeModel;
 use Sala\Console\Console\Commands\MakeRepository;
-use Sala\Console\Console\Commands\MakeSeed;
 use Sala\Console\Console\Commands\MakeService;
 use Sala\Console\Console\Commands\MakeView;
 use Sala\Console\Console\Commands\Migrate;
@@ -105,12 +105,12 @@ class ConsoleApplication extends Application
 
         // Comandos com PhinxRunner
         $this->addCommand(new DbSeed($this->phinxRunner));
+        $this->addCommand(new DbSeedCreate($this->phinxRunner));
         $this->addCommand(new MigrateRollback($this->phinxRunner));
         $this->addCommand(new MigrateStatus($this->phinxRunner));
         $this->addCommand(new MigrateBreakpoint($this->phinxRunner));
         $this->addCommand(new MigrateTest($this->phinxRunner));
         $this->addCommand(new MakeMigration($this->phinxRunner));
-        $this->addCommand(new MakeSeed($this->phinxRunner));
 
         // Comandos com StubService
         $this->addCommand(new MakeController($this->stubService));

@@ -24,8 +24,8 @@ it('registers all core commands', function () {
         'db:create',
         'db:drop',
         'db:export',
-        'seed:run',
-        'make:seed',
+        'db:seed',
+        'db:seed:create',
         'migrate',
         'migrate:rollback',
         'migrate:status',
@@ -53,6 +53,11 @@ it('keeps the legacy migrate command aliases', function () {
     expect($this->app->find('status')->getName())->toBe('migrate:status')
         ->and($this->app->find('rollback')->getName())->toBe('migrate:rollback')
         ->and($this->app->find('breakpoint')->getName())->toBe('migrate:breakpoint');
+});
+
+it('keeps the legacy seed command aliases', function () {
+    expect($this->app->find('seed:run')->getName())->toBe('db:seed')
+        ->and($this->app->find('make:seed')->getName())->toBe('db:seed:create');
 });
 
 it('exposes phinx options on migrate commands', function () {

@@ -56,6 +56,22 @@ trait InteractsWithPhinx
     }
 
     /**
+     * Opções específicas do comando seed:run.
+     */
+    protected function configureSeedOptions(Command $command): void
+    {
+        $command
+            ->addOption(
+                'seed',
+                's',
+                InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY,
+                'Nome do seeder (múltiplos permitidos)'
+            )
+            ->addOption('class', null, InputOption::VALUE_REQUIRED, 'Classe do seeder a executar')
+            ->addOption('dry-run', 'x', InputOption::VALUE_NONE, 'Mostra queries sem executar');
+    }
+
+    /**
      * Converte as opções fornecidas em flags para o PhinxRunner.
      *
      * @return array<int, string>
@@ -64,15 +80,18 @@ trait InteractsWithPhinx
     {
         $extra = [];
 
-        foreach (['environment', 'configuration', 'parser', 'format', 'target', 'date'] as $option) {
+        foreach (['environment', 'configuration', 'parser', 'format', 'target', 'date', 'seed', 'class'] as $option) {
             if (! $input->hasOption($option)) {
                 continue;
             }
 
             $value = $input->getOption($option);
+            $flag = $option === 'class' ? 'seed' : $option;
 
-            if (is_string($value) && $value !== '') {
-                $extra[] = sprintf('--%s=%s', $option, escapeshellarg($value));
+            foreach ((array) $value as $item) {
+                if (is_string($item) && $item !== '') {
+                    $extra[] = sprintf('--%s=%s', $flag, escapeshellarg($item));
+                }
             }
         }
 

@@ -11,8 +11,12 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-#[AsCommand(name: 'make:seed', description: 'Cria um novo seeder')]
-class MakeSeed extends Command
+#[AsCommand(
+    name: 'db:seed:create',
+    description: 'Cria um novo seeder',
+    aliases: ['make:seed'],
+)]
+class DbSeedCreate extends Command
 {
     public function __construct(
         private PhinxRunner $phinx,
